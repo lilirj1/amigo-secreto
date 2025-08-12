@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Amigo Secreto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background-color: #fff;
+      padding: 8px;
+      margin: 4px auto;
+      width: 200px;
+      border-radius: 5px;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+    }
+    #resultado {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 20px;
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Juego del Amigo Secreto</h1>
+
+  <input type="text" id="nombre" placeholder="Escribe un nombre">
+  <button onclick="agregarAmigo()">Adicionar</button>
+  <button onclick="sortearAmigo()">Sortear Amigo</button>
+
+  <ul id="listaAmigos"></ul>
+
+  <p id="resultado"></p>
+
+  <script>
+    let amigos = [];
+
+    function agregarAmigo() {
+      const input = document.getElementById("nombre");
+      const nombre = input.value.trim();
+
+      if (nombre === "") {
+        alert("Por favor, escribe un nombre válido.");
+        return;
+      }
+
+      amigos.push(nombre);
+      input.value = "";
+      mostrarLista();
+    }
+
+    function mostrarLista() {
+      const lista = document.getElementById("listaAmigos");
+      lista.innerHTML = "";
+
+      amigos.forEach(amigo => {
+        const li = document.createElement("li");
+        li.textContent = amigo;
+        lista.appendChild(li);
+      });
+    }
+
+    function sortearAmigo() {
+      if (amigos.length === 0) {
+        alert("Agrega al menos un nombre antes de sortear.");
+        return;
+      }
+
+      const indice = Math.floor(Math.random() * amigos.length);
+      const amigoSorteado = amigos[indice];
+      document.getElementById("resultado").textContent =
+        "🎉 El amigo secreto es: " + amigoSorteado + " 🎉";
+    }
+  </script>
+</body>
+</html>
